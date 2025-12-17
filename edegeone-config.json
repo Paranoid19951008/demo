@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "name": "友情测试应用",
+  "description": "一个有趣的互动友情测试网页应用",
+  "build": {
+    "command": "echo 'Static site, no build required'",
+    "outputDir": "."
+  },
+  "deploy": {
+    "type": "static",
+    "entry": "index.html",
+    "ignore": [
+      "*.json",
+      "*.md"
+    ]
+  },
+  "domains": [],
+  "features": {
+    "edgeFunctions": false,
+    "edgeDatabase": false,
+    "cdn": true,
+    "ssl": true
+  },
+  "cache": {
+    "rules": [
+      {
+        "pattern": "/*",
+        "ttl": 86400,
+        "type": "static"
+      }
+    ]
+  },
+  "headers": {
+    "rules": [
+      {
+        "pattern": "/*",
+        "headers": [
+          {
+            "name": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net;"
+          },
+          {
+            "name": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "name": "X-Frame-Options",
+            "value": "DENY"
+          },
+          {
+            "name": "X-XSS-Protection",
+            "value": "1; mode=block"
+          }
+        ]
+      }
+    ]
+  }
+}
